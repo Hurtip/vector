@@ -37,6 +37,13 @@ else()
     )
 endif()
 
+# Preserve separate floating-point operations.
+if(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang|AppleClang)$")
+    target_compile_options(hurtip_vector PRIVATE
+        -ffp-contract=off
+    )
+endif()
+
 include(CTest)
 
 if(BUILD_TESTING)
