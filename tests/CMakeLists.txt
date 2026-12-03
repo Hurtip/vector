@@ -75,3 +75,16 @@ add_test(
     NAME vector_magnitude
     COMMAND vector_magnitude_test
 )
+
+add_executable(vector_normalize_test
+    normalize_test.cpp
+)
+
+target_link_libraries(vector_normalize_test PRIVATE
+    Hurtip::Vector
+)
+
+add_test(
+    NAME vector_normalize
+    COMMAND vector_normalize_test
+)
