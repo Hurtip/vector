@@ -36,3 +36,16 @@ add_test(
     NAME vector_scale
     COMMAND vector_scale_test
 )
+
+add_executable(vector_dot_test
+    dot_test.cpp
+)
+
+target_link_libraries(vector_dot_test PRIVATE
+    Hurtip::Vector
+)
+
+add_test(
+    NAME vector_dot
+    COMMAND vector_dot_test
+)

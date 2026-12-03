@@ -1,0 +1,117 @@
+#include "vector/vector.hpp"
+#include "test_utils.hpp"
+
+using hurtip::vector::Vector;
+using hurtip::vector::dot;
+
+using hurtip::vector::testing::check;
+using hurtip::vector::testing::expectException;
+using hurtip::vector::testing::finish;
+
+int main()
+{
+    check(
+        dot({2}, {3}) == 6,
+        "One-dimensional dot product"
+    );
+
+    check(
+        dot({1, 2}, {3, 4}) == 11,
+        "Two-dimensional dot product"
+    );
+
+    check(
+        dot({1, 2, 3}, {4, 5, 6}) == 32,
+        "Three-dimensional dot product"
+    );
+
+    check(
+        dot({1, 2, 3, 4}, {4, 3, 2, 1}) == 20,
+        "Dynamic dimensions"
+    );
+
+    check(
+        dot({1, 0}, {0, 1}) == 0,
+        "Orthogonal vectors"
+    );
+
+    check(
+        dot({2, 3}, {2, 3}) == 13,
+        "Identical vectors"
+    );
+
+    check(
+        dot({1, 2}, {-1, -2}) == -5,
+        "Opposite vectors"
+    );
+
+    check(
+        dot({-2, -3}, {-4, -5}) == 23,
+        "Negative components"
+    );
+
+    check(
+        dot({0.5, 1.5}, {2, 0.5}) == 1.75,
+        "Fractional components"
+    );
+
+    check(
+        dot({1, 2}, {0, 0}) == 0,
+        "Second vector zero"
+    );
+
+    check(
+        dot({0, 0}, {1, 2}) == 0,
+        "First vector zero"
+    );
+
+    check(
+        dot({0, 0}, {0, 0}) == 0,
+        "Both vectors zero"
+    );
+
+    check(
+        dot({1, 2}, {3, 4})
+            == dot({3, 4}, {1, 2}),
+        "Commutative property"
+    );
+
+    check(
+        dot({1, 1}, {1, -1}) == 0,
+        "Cancellation of components"
+    );
+
+    expectException<std::invalid_argument>(
+        [] { dot({1, 2}, {3}); },
+        "Mismatched dimensions"
+    );
+
+    expectException<std::invalid_argument>(
+        [] { dot({}, {}); },
+        "Both vectors empty"
+    );
+
+    expectException<std::invalid_argument>(
+        [] { dot({}, {1}); },
+        "First vector empty"
+    );
+
+    expectException<std::invalid_argument>(
+        [] { dot({1}, {}); },
+        "Second vector empty"
+    );
+
+    Vector a = {1, 2, 3};
+    Vector b = {4, 5, 6};
+
+    const double result = dot(a, b);
+
+    check(
+        result == 32
+            && a == Vector{1, 2, 3}
+            && b == Vector{4, 5, 6},
+        "Original vectors preserved"
+    );
+
+    return finish();
+}
