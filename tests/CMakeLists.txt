@@ -101,3 +101,16 @@ add_test(
     NAME vector_distance
     COMMAND vector_distance_test
 )
+
+add_executable(vector_angle_test
+    angle_test.cpp
+)
+
+target_link_libraries(vector_angle_test PRIVATE
+    Hurtip::Vector
+)
+
+add_test(
+    NAME vector_angle
+    COMMAND vector_angle_test
+)
