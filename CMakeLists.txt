@@ -17,6 +17,8 @@ add_library(hurtip_vector STATIC
 
 add_library(Hurtip::Vector ALIAS hurtip_vector)
 
+target_compile_features(hurtip_vector PUBLIC cxx_std_17)
+
 target_include_directories(hurtip_vector PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
