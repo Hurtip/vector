@@ -75,4 +75,18 @@ Vector subtract(const Vector& a, const Vector& b)
     return result;
 }
 
+Vector scale(const Vector& value, double scalar)
+{
+    validateNonEmpty(value);
+
+    Vector result(value.size());
+
+    for (std::size_t i = 0; i < value.size(); ++i)
+    {
+        result[i] = value[i] * scalar;
+    }
+
+    return result;
+}
+
 }
