@@ -1,5 +1,6 @@
 #include "vector/vector.hpp"
 
+#include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <stdexcept>
@@ -125,6 +126,51 @@ double magnitude(const Vector& value)
     for (double component : value)
     {
         result = std::hypot(result, component);
+    }
+
+    return result;
+}
+
+Vector normalize(const Vector& value)
+{
+    validateNonEmpty(value);
+
+    double maxComponent = 0.0;
+
+    for (double component : value)
+    {
+        if (!std::isfinite(component))
+        {
+            throw std::domain_error(
+                "Cannot normalize a non-finite vector"
+            );
+        }
+
+        maxComponent = std::max(
+            maxComponent,
+            std::abs(component)
+        );
+    }
+
+    if (maxComponent == 0.0)
+    {
+        throw std::domain_error(
+            "Cannot normalize a zero vector"
+        );
+    }
+
+    Vector result(value.size());
+
+    for (std::size_t i = 0; i < value.size(); ++i)
+    {
+        result[i] = value[i] / maxComponent;
+    }
+
+    const double length = magnitude(result);
+
+    for (double& component : result)
+    {
+        component /= length;
     }
 
     return result;
