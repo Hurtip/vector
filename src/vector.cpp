@@ -193,4 +193,30 @@ double distance(const Vector& a, const Vector& b)
     return result;
 }
 
+double angle(const Vector& a, const Vector& b)
+{
+    validateSameDimension(a, b);
+
+    const Vector u = normalize(a);
+    const Vector v = normalize(b);
+
+    double difference = 0.0;
+    double sum = 0.0;
+
+    for (std::size_t i = 0; i < u.size(); ++i)
+    {
+        difference = std::hypot(
+            difference,
+            u[i] - v[i]
+        );
+
+        sum = std::hypot(
+            sum,
+            u[i] + v[i]
+        );
+    }
+
+    return 2.0 * std::atan2(difference, sum);
+}
+
 }
