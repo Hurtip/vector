@@ -1,6 +1,9 @@
 #include "vector/vector.hpp"
 #include "test_utils.hpp"
 
+#include <cmath>
+#include <limits>
+
 using hurtip::vector::Vector;
 using hurtip::vector::dot;
 
@@ -111,6 +114,89 @@ int main()
             && a == Vector{1, 2, 3}
             && b == Vector{4, 5, 6},
         "Original vectors preserved"
+    );
+
+    // Numerical stability and regression tests
+
+    const double infinity =
+        std::numeric_limits<double>::infinity();
+
+    const double nan =
+        std::numeric_limits<double>::quiet_NaN();
+
+    const double maximum =
+        std::numeric_limits<double>::max();
+
+    check(
+        dot({1e16, 1, -1e16}, {1, 1, 1}) == 1.0,
+        "Compensated cancellation"
+    );
+
+    check(
+        dot({-1e16, 1, 1e16}, {1, 1, 1}) == 1.0,
+        "Compensated reverse cancellation"
+    );
+
+    check(
+        dot(
+            {1e16, 1, 1, 1, -1e16},
+            {1, 1, 1, 1, 1}
+        ) == 3.0,
+        "Multiple small contributions preserved"
+    );
+
+    check(
+        dot({0.1, 0.2, 0.3}, {1, 1, 1}) == 0.6,
+        "Compensated fractional accumulation"
+    );
+
+    check(
+        std::isnan(
+            dot({1e200, 1e200}, {1e200, -1e200})
+        ),
+        "Intermediate product overflow"
+    );
+
+    check(
+        dot({1e200}, {1e200}) == infinity,
+        "Positive product overflow"
+    );
+
+    check(
+        dot({1e200}, {-1e200}) == -infinity,
+        "Negative product overflow"
+    );
+
+    check(
+        dot({maximum, maximum}, {1, 1}) == infinity,
+        "Accumulation overflow"
+    );
+
+    check(
+        dot({infinity}, {1}) == infinity,
+        "Positive infinity preserved"
+    );
+
+    check(
+        dot({-infinity}, {1}) == -infinity,
+        "Negative infinity preserved"
+    );
+
+    check(
+        std::isnan(
+            dot({infinity, -infinity}, {1, 1})
+        ),
+        "Opposite infinities"
+    );
+
+    check(
+        std::isnan(dot({infinity}, {0})),
+        "Infinity multiplied by zero"
+    );
+
+    check(
+        std::isnan(dot({nan}, {1})),
+        "NaN propagation"
     );
 
     return finish();
