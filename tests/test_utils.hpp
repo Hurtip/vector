@@ -1,5 +1,7 @@
 #pragma once
 
+#include <algorithm>
+#include <cmath>
 #include <iostream>
 #include <stdexcept>
 
@@ -8,6 +10,36 @@ namespace hurtip::vector::testing
 
 inline int passed = 0;
 inline int failed = 0;
+
+inline bool almostEqual(
+    double actual,
+    double expected,
+    double relativeTolerance = 1e-12,
+    double absoluteTolerance = 0.0
+)
+{
+    if (actual == expected)
+    {
+        return true;
+    }
+
+    if (!std::isfinite(actual) || !std::isfinite(expected))
+    {
+        return false;
+    }
+
+    const double difference = std::abs(actual - expected);
+
+    const double scale = std::max(
+        std::abs(actual),
+        std::abs(expected)
+    );
+
+    return difference <= std::max(
+        absoluteTolerance,
+        relativeTolerance * scale
+    );
+}
 
 inline void check(bool condition, const char* name)
 {
