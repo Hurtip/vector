@@ -1,53 +1,12 @@
 #include "vector/vector.hpp"
-
-#include <iostream>
-#include <stdexcept>
+#include "test_utils.hpp"
 
 using hurtip::vector::Vector;
 using hurtip::vector::add;
 
-namespace
-{
-
-int passed = 0;
-int failed = 0;
-
-void check(bool condition, const char* name)
-{
-    if (condition)
-    {
-        ++passed;
-        std::cout << "[PASS] " << name << '\n';
-    }
-    else
-    {
-        ++failed;
-        std::cerr << "[FAIL] " << name << '\n';
-    }
-}
-
-template<typename Function>
-void expectInvalidArgument(
-    Function function,
-    const char* name
-)
-{
-    try
-    {
-        function();
-        check(false, name);
-    }
-    catch (const std::invalid_argument&)
-    {
-        check(true, name);
-    }
-    catch (...)
-    {
-        check(false, name);
-    }
-}
-
-}
+using hurtip::vector::testing::check;
+using hurtip::vector::testing::expectException;
+using hurtip::vector::testing::finish;
 
 int main()
 {
@@ -87,22 +46,22 @@ int main()
         "Dynamic dimensions"
     );
 
-    expectInvalidArgument(
+    expectException<std::invalid_argument>(
         [] { add({1, 2}, {3}); },
         "Mismatched dimensions"
     );
 
-    expectInvalidArgument(
+    expectException<std::invalid_argument>(
         [] { add({}, {}); },
         "Both vectors empty"
     );
 
-    expectInvalidArgument(
+    expectException<std::invalid_argument>(
         [] { add({}, {1}); },
         "First vector empty"
     );
 
-    expectInvalidArgument(
+    expectException<std::invalid_argument>(
         [] { add({1}, {}); },
         "Second vector empty"
     );
@@ -119,8 +78,5 @@ int main()
         "Original vectors preserved"
     );
 
-    std::cout << "\nPassed: " << passed << '\n';
-    std::cout << "Failed: " << failed << '\n';
-
-    return failed == 0 ? 0 : 1;
+    return finish();
 }
