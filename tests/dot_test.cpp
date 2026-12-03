@@ -118,19 +118,6 @@ int main()
 
     // Numerical stability and regression tests
 
-    const double overflowResult =
-        dot({1e200, 1e200}, {1e200, -1e200});
-
-    std::cout << "[DIAGNOSTIC] Intermediate overflow: "
-              << overflowResult << '\n';
-
-    std::cout << "[DIAGNOSTIC] Is NaN: "
-              << std::isnan(overflowResult) << '\n';
-
-    std::cout << "[DIAGNOSTIC] Is infinite: "
-              << std::isinf(overflowResult) << '\n';
-
-
     const double infinity =
         std::numeric_limits<double>::infinity();
 
