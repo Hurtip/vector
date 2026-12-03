@@ -11,6 +11,21 @@ namespace hurtip::vector
 namespace
 {
 
+double dotUncompensated(
+    const Vector& a,
+    const Vector& b
+)
+{
+    double result = 0.0;
+
+    for (std::size_t i = 0; i < a.size(); ++i)
+    {
+        result += a[i] * b[i];
+    }
+
+    return result;
+}
+
 void validateNonEmpty(const Vector& value)
 {
     if (value.empty())
@@ -95,14 +110,38 @@ double dot(const Vector& a, const Vector& b)
 {
     validateSameDimension(a, b);
 
-    double result = 0.0;
+    double sum = 0.0;
+    double correction = 0.0;
 
     for (std::size_t i = 0; i < a.size(); ++i)
     {
-        result += a[i] * b[i];
+        const double product = a[i] * b[i];
+        const double next = sum + product;
+
+        if (!std::isfinite(product)
+            || !std::isfinite(next))
+        {
+            return dotUncompensated(a, b);
+        }
+
+        if (std::abs(sum) >= std::abs(product))
+        {
+            correction += (sum - next) + product;
+        }
+        else
+        {
+            correction += (product - next) + sum;
+        }
+
+        if (!std::isfinite(correction))
+        {
+            return dotUncompensated(a, b);
+        }
+
+        sum = next;
     }
 
-    return result;
+    return sum + correction;
 }
 
 Vector cross(const Vector& a, const Vector& b)
