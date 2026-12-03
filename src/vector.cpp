@@ -61,4 +61,18 @@ Vector add(const Vector& a, const Vector& b)
     return result;
 }
 
+Vector subtract(const Vector& a, const Vector& b)
+{
+    validateSameDimension(a, b);
+
+    Vector result(a.size());
+
+    for (std::size_t i = 0; i < a.size(); ++i)
+    {
+        result[i] = a[i] - b[i];
+    }
+
+    return result;
+}
+
 }
