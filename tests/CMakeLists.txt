@@ -88,3 +88,16 @@ add_test(
     NAME vector_normalize
     COMMAND vector_normalize_test
 )
+
+add_executable(vector_distance_test
+    distance_test.cpp
+)
+
+target_link_libraries(vector_distance_test PRIVATE
+    Hurtip::Vector
+)
+
+add_test(
+    NAME vector_distance
+    COMMAND vector_distance_test
+)
