@@ -49,3 +49,16 @@ add_test(
     NAME vector_dot
     COMMAND vector_dot_test
 )
+
+add_executable(vector_cross_test
+    cross_test.cpp
+)
+
+target_link_libraries(vector_cross_test PRIVATE
+    Hurtip::Vector
+)
+
+add_test(
+    NAME vector_cross
+    COMMAND vector_cross_test
+)
