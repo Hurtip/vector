@@ -1,1 +1,64 @@
 #include "vector/vector.hpp"
+
+#include <cstddef>
+#include <stdexcept>
+
+namespace hurtip::vector
+{
+
+namespace
+{
+
+void validateNonEmpty(const Vector& value)
+{
+    if (value.empty())
+    {
+        throw std::invalid_argument(
+            "Vector must not be empty"
+        );
+    }
+}
+
+void validateSameDimension(
+    const Vector& a,
+    const Vector& b
+)
+{
+    validateNonEmpty(a);
+    validateNonEmpty(b);
+
+    if (a.size() != b.size())
+    {
+        throw std::invalid_argument(
+            "Vectors must have the same dimension"
+        );
+    }
+}
+
+void validateThreeDimensions(const Vector& value)
+{
+    if (value.size() != 3)
+    {
+        throw std::invalid_argument(
+            "Vector must have exactly three dimensions"
+        );
+    }
+}
+
+}
+
+Vector add(const Vector& a, const Vector& b)
+{
+    validateSameDimension(a, b);
+
+    Vector result(a.size());
+
+    for (std::size_t i = 0; i < a.size(); ++i)
+    {
+        result[i] = a[i] + b[i];
+    }
+
+    return result;
+}
+
+}
