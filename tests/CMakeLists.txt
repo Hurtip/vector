@@ -62,3 +62,16 @@ add_test(
     NAME vector_cross
     COMMAND vector_cross_test
 )
+
+add_executable(vector_magnitude_test
+    magnitude_test.cpp
+)
+
+target_link_libraries(vector_magnitude_test PRIVATE
+    Hurtip::Vector
+)
+
+add_test(
+    NAME vector_magnitude
+    COMMAND vector_magnitude_test
+)
