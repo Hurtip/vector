@@ -1,5 +1,6 @@
 #include "vector/vector.hpp"
 
+#include <cmath>
 #include <cstddef>
 #include <stdexcept>
 
@@ -113,6 +114,20 @@ Vector cross(const Vector& a, const Vector& b)
         a[2] * b[0] - a[0] * b[2],
         a[0] * b[1] - a[1] * b[0]
     };
+}
+
+double magnitude(const Vector& value)
+{
+    validateNonEmpty(value);
+
+    double result = 0.0;
+
+    for (double component : value)
+    {
+        result = std::hypot(result, component);
+    }
+
+    return result;
 }
 
 }
