@@ -23,3 +23,16 @@ add_test(
     NAME vector_subtract
     COMMAND vector_subtract_test
 )
+
+add_executable(vector_scale_test
+    scale_test.cpp
+)
+
+target_link_libraries(vector_scale_test PRIVATE
+    Hurtip::Vector
+)
+
+add_test(
+    NAME vector_scale
+    COMMAND vector_scale_test
+)
