@@ -176,4 +176,21 @@ Vector normalize(const Vector& value)
     return result;
 }
 
+double distance(const Vector& a, const Vector& b)
+{
+    validateSameDimension(a, b);
+
+    double result = 0.0;
+
+    for (std::size_t i = 0; i < a.size(); ++i)
+    {
+        result = std::hypot(
+            result,
+            a[i] - b[i]
+        );
+    }
+
+    return result;
+}
+
 }
