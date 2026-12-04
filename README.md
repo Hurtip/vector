@@ -52,15 +52,12 @@ projetos C++ e sua futura integração com o Hurtip Library System.
 ## Compilação
 
 ```bash
-git clone -b feature/initial-implementation https://github.com/Hurtip/vector.git
+git clone https://github.com/Hurtip/vector.git
 cd vector
 
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ```
-
-Durante o desenvolvimento inicial, a implementação completa
-está disponível na branch `feature/initial-implementation`.
 
 ## Testes
 

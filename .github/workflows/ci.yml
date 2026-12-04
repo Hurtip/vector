@@ -41,7 +41,7 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Configure CMake
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DBUILD_TESTING=ON
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DBUILD_TESTING=ON -DBUILD_EXAMPLES=ON
 
       - name: Build
         run: cmake --build build --config ${{ matrix.build_type }} --parallel 4

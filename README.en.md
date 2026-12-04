@@ -52,15 +52,12 @@ and future integration with the Hurtip Library System.
 ## Building
 
 ```bash
-git clone -b feature/initial-implementation https://github.com/Hurtip/vector.git
+git clone https://github.com/Hurtip/vector.git
 cd vector
 
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ```
-
-During initial development, the complete implementation
-is available on the `feature/initial-implementation` branch.
 
 ## Testing
 
