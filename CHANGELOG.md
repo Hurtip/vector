@@ -10,6 +10,8 @@ o formato Keep a Changelog como referência.
 
 ## [Unreleased]
 
+## [0.1.0-alpha.1] - 2026-12-03
+
 ### Adicionado
 
 - Infraestrutura inicial da biblioteca Vector em C++17.

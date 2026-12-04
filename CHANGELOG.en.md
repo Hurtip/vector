@@ -10,6 +10,8 @@ the Keep a Changelog format as a reference.
 
 ## [Unreleased]
 
+## [0.1.0-alpha.1] - 2026-12-03
+
 ### Added
 
 - Initial Vector library infrastructure in C++17.
