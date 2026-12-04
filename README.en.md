@@ -81,7 +81,7 @@ Debug and Release builds have been validated on Linux,
 along with execution under AddressSanitizer and
 UndefinedBehaviorSanitizer.
 
-Cross-platform validation is in progress.
+Cross-platform validation passed on Linux, Windows, and macOS in Debug and Release configurations.
 
 ## Usage example
 
@@ -148,6 +148,13 @@ representation, including rounding, overflow, and underflow.
 
 The policy for handling non-finite values remains
 under discussion.
+
+## Documentation
+
+- [API reference](docs/en/API.md)
+- [Architecture](docs/en/ARCHITECTURE.md)
+- [Numerical behavior](docs/en/NUMERICAL-BEHAVIOR.md)
+- [Changelog](CHANGELOG.en.md)
 
 ## Hurtip ecosystem
 

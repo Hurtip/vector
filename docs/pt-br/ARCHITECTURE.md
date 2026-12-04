@@ -195,6 +195,23 @@ A geração de código independente de posição está habilitada,
 facilitando uma possível vinculação futura a bibliotecas
 compartilhadas.
 
+### Configuração de ponto flutuante
+
+A compilação com GCC, Clang e Apple Clang utiliza
+a opção `-ffp-contract=off` para desativar a contração
+automática de operações em ponto flutuante.
+
+Essa configuração busca preservar operações intermediárias
+separadas e favorecer a consistência numérica entre plataformas.
+
+A opção é privada ao alvo `hurtip_vector` e não é
+propagada aos projetos consumidores.
+
+A configuração do MSVC permanece inalterada.
+
+O uso explícito de `std::fma()` poderá ser avaliado
+futuramente, considerando precisão, desempenho e portabilidade.
+
 ## Infraestrutura de testes
 
 Cada operação possui um executável de testes independente.
@@ -228,7 +245,7 @@ a biblioteca nos seguintes ambientes:
 | Windows | Debug e Release |
 | macOS | Debug e Release |
 
-A validação multiplataforma permanece em andamento.
+Validação multiplataforma aprovada no Linux, Windows e macOS, nas configurações Debug e Release.
 
 A existência dessa configuração não representa, por si só,
 uma garantia de compatibilidade entre plataformas.

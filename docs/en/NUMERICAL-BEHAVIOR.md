@@ -121,8 +121,9 @@ products or guarantee identical results across compilers.
 - Very large products may produce infinity.
 - Very small products may suffer underflow.
 - Compensation introduces additional computational cost.
-- Intermediate overflow behavior across platforms
-  remains under investigation.
+- Intermediate overflow remains possible.
+- Automatic floating-point contraction is disabled
+  with GCC, Clang, and Apple Clang.
 
 ## Cross product
 
@@ -365,27 +366,51 @@ Each platform includes Debug and Release configurations.
 
 During initial validation, a discrepancy was identified
 in the intermediate dot product overflow test
-on macOS Debug.
+on macOS.
 
-The cause remains under investigation.
+The observed discrepancy was resolved after disabling
+automatic floating-point contraction through
+the `-ffp-contract=off` option.
+
+This result supports the hypothesis that automatic
+contraction influenced the observed behavior.
+
+### Floating-point contraction and FMA
+
+FMA (Fused Multiply-Add) combines multiplication
+and addition into a single operation with one rounding.
+
+This technique may provide accuracy and performance
+benefits, but may also alter intermediate results.
+
+The current configuration prioritizes numerical
+consistency and preserves separate intermediate operations.
+
+The performance impact of this decision has not yet
+been measured.
+
+Explicit use of `std::fma()` remains available
+for future algorithm improvements.
 
 Differences between compilers, architectures,
 mathematical libraries, and expression evaluation
 strategies may influence results.
 
-Numerical equivalence across platforms has not
-yet been fully confirmed.
+Cross-platform validation passed on Linux,
+Windows, and macOS in Debug and Release.
+
+Passing tests does not guarantee numerically
+identical results across platforms and compilers.
 
 ## Known limitations
 
 - Precision limited to the double type.
 - Possibility of overflow and underflow.
-- Cancellation involving individual products.
+- Rounding errors in individual products.
 - Intermediate overflow in the cross product.
 - Loss of very small components during normalization.
 - Underflow in extremely small angles.
 - Provisional non-finite value policy.
-- Cross-platform validation still in progress.
 
 ## Future evolution
 
@@ -396,6 +421,9 @@ Possible improvements include:
 - Expanding numerical regression tests.
 - Investigating strategies for extreme values.
 - Evaluating accuracy and performance on other platforms.
+- Evaluating explicit use of `std::fma()`.
+- Investigating strategies to recover FMA benefits
+  without compromising numerical contracts.
 
 These improvements should be evaluated individually,
 considering their necessity and maintenance impact.

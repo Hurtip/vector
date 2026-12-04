@@ -123,8 +123,9 @@ compiladores.
 - Produtos muito grandes podem produzir infinito.
 - Produtos muito pequenos podem sofrer underflow.
 - A compensação possui custo computacional adicional.
-- O comportamento de overflow intermediário entre
-  plataformas permanece em investigação.
+- Overflow intermediário permanece possível.
+- A contração automática de ponto flutuante é desativada
+  com GCC, Clang e Apple Clang.
 
 ## Produto vetorial
 
@@ -371,27 +372,51 @@ Cada plataforma possui configurações Debug e Release.
 
 Durante a validação inicial, foi identificada uma
 divergência no teste de overflow intermediário
-do produto escalar no macOS Debug.
+do produto escalar no macOS.
 
-A causa permanece em investigação.
+A divergência observada foi resolvida após a desativação
+da contração automática de operações em ponto flutuante
+com a opção `-ffp-contract=off`.
+
+Esse resultado reforça a hipótese de que a contração
+automática influenciava o comportamento observado.
+
+### Contração de ponto flutuante e FMA
+
+O FMA (Fused Multiply-Add) combina uma multiplicação
+e uma soma em uma operação com arredondamento único.
+
+Essa técnica pode oferecer benefícios de precisão
+e desempenho, mas também alterar o comportamento
+de resultados intermediários.
+
+A configuração atual prioriza a consistência numérica
+e preserva operações intermediárias separadas.
+
+O impacto dessa decisão no desempenho ainda não foi medido.
+
+O uso explícito de `std::fma()` permanece disponível
+para futuras melhorias dos algoritmos.
 
 Diferenças entre compiladores, arquiteturas,
 bibliotecas matemáticas e estratégias de avaliação
 de expressões podem influenciar os resultados.
 
-A equivalência numérica entre plataformas ainda
-não foi completamente confirmada.
+A validação multiplataforma foi aprovada no Linux,
+Windows e macOS, em Debug e Release.
+
+A aprovação dos testes não garante resultados
+numericamente idênticos entre plataformas e compiladores.
 
 ## Limitações conhecidas
 
 - Precisão limitada ao tipo double.
 - Possibilidade de overflow e underflow.
-- Cancelamento nos produtos individuais.
+- Erros de arredondamento nos produtos individuais.
 - Overflow intermediário no produto vetorial.
 - Perda de componentes muito pequenos na normalização.
 - Underflow em ângulos extremamente pequenos.
 - Política provisória de valores não finitos.
-- Validação multiplataforma ainda em andamento.
 
 ## Evolução futura
 
@@ -402,6 +427,9 @@ Possíveis melhorias incluem:
 - Ampliação dos testes de regressão numérica.
 - Investigação de estratégias para valores extremos.
 - Avaliação de precisão e desempenho em outras plataformas.
+- Avaliação do uso explícito de `std::fma()`.
+- Investigação de estratégias para recuperar os benefícios
+  do FMA sem comprometer os contratos numéricos.
 
 Essas melhorias deverão ser avaliadas individualmente,
 considerando sua necessidade e seu impacto na manutenção.

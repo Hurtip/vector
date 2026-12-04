@@ -195,6 +195,23 @@ Position-independent code generation is enabled,
 facilitating possible future linking into shared
 libraries.
 
+### Floating-point configuration
+
+Builds using GCC, Clang, and Apple Clang use
+the `-ffp-contract=off` option to disable automatic
+floating-point contraction.
+
+This configuration aims to preserve separate intermediate
+operations and promote numerical consistency across platforms.
+
+The option is private to the `hurtip_vector` target
+and is not propagated to consuming projects.
+
+The MSVC configuration remains unchanged.
+
+Explicit use of `std::fma()` may be evaluated in the future,
+considering accuracy, performance, and portability.
+
 ## Testing infrastructure
 
 Each operation has an independent test executable.
@@ -228,7 +245,7 @@ the library in the following environments:
 | Windows | Debug and Release |
 | macOS | Debug and Release |
 
-Cross-platform validation remains in progress.
+Cross-platform validation passed on Linux, Windows, and macOS in Debug and Release configurations.
 
 The existence of this configuration does not, by itself,
 guarantee compatibility across platforms.

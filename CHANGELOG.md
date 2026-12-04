@@ -50,6 +50,13 @@ o formato Keep a Changelog como referência.
 - Estratégias numéricas voltadas à redução de riscos
   de overflow e underflow.
 
+### Corrigido
+
+- Divergência numérica no teste de overflow
+  intermediário do produto escalar no macOS.
+- Desativação da contração automática de ponto
+  flutuante com GCC, Clang e Apple Clang.
+
 ### Validação
 
 - Compilações Debug e Release aprovadas localmente
@@ -59,15 +66,15 @@ o formato Keep a Changelog como referência.
 - Consumo da biblioteca por um projeto C++ externo
   validado através do CMake.
 - Auditoria técnica e numérica realizada.
-- Validação multiplataforma em andamento.
+- Validação multiplataforma aprovada no Linux, Windows e macOS, nas configurações Debug e Release.
 
 ### Limitações conhecidas
 
 - Precisão limitada à representação do tipo double.
 - Possibilidade de overflow e underflow.
 - Overflow intermediário no produto escalar e vetorial.
-- Divergência numérica identificada no macOS Debug,
-  atualmente em investigação.
+- Possível impacto da desativação da contração
+  automática no desempenho, ainda não mensurado.
 - Política provisória de tratamento de valores não finitos.
 - Integração com o runtime da Hurtip ainda indisponível.
 - Instalação e exportação pelo CMake ainda indisponíveis.

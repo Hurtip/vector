@@ -81,7 +81,7 @@ As compilações Debug e Release foram validadas no Linux,
 assim como a execução com AddressSanitizer e
 UndefinedBehaviorSanitizer.
 
-A validação multiplataforma está em andamento.
+Validação multiplataforma aprovada no Linux, Windows e macOS, nas configurações Debug e Release.
 
 ## Exemplo de utilização
 
@@ -149,6 +149,13 @@ overflow e underflow.
 
 A política de tratamento de valores não finitos permanece
 em discussão.
+
+## Documentação
+
+- [Referência da API](docs/pt-br/API.md)
+- [Arquitetura](docs/pt-br/ARCHITECTURE.md)
+- [Comportamento numérico](docs/pt-br/NUMERICAL-BEHAVIOR.md)
+- [Histórico de alterações](CHANGELOG.md)
 
 ## Ecossistema Hurtip
 

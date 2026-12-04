@@ -50,6 +50,13 @@ the Keep a Changelog format as a reference.
 - Numerical strategies focused on reducing
   overflow and underflow risks.
 
+### Fixed
+
+- Numerical discrepancy in the intermediate
+  dot product overflow test on macOS.
+- Automatic floating-point contraction disabled
+  with GCC, Clang, and Apple Clang.
+
 ### Validation
 
 - Debug and Release builds passed local validation
@@ -59,15 +66,15 @@ the Keep a Changelog format as a reference.
 - Library consumption by an external C++ project
   validated through CMake.
 - Technical and numerical audit completed.
-- Cross-platform validation in progress.
+- Cross-platform validation passed on Linux, Windows, and macOS in Debug and Release configurations.
 
 ### Known limitations
 
 - Precision limited by double representation.
 - Possibility of overflow and underflow.
 - Intermediate overflow in dot and cross products.
-- Numerical discrepancy identified on macOS Debug,
-  currently under investigation.
+- Potential performance impact of disabling
+  automatic contraction, not yet measured.
 - Provisional policy for handling non-finite values.
 - Integration with the Hurtip runtime not yet available.
 - CMake installation and export not yet available.

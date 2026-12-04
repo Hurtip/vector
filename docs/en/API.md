@@ -16,6 +16,8 @@ and computational complexity.
 #include "vector/vector.hpp"
 ```
 
+Usage examples assume that the `vector/vector.hpp` header is included and the `hurtip::vector` namespace is used.
+
 All operations are available in the namespace:
 
 ```cpp
@@ -210,8 +212,13 @@ conventional accumulation.
 Compensation does not eliminate rounding errors in
 individual products, overflow, or underflow.
 
-Intermediate overflow behavior across different
-compilers and platforms remains under investigation.
+Automatic floating-point contraction is disabled when
+building the library with GCC, Clang, and Apple Clang
+to preserve separate intermediate operations and
+promote numerical consistency.
+
+This configuration does not eliminate intermediate
+overflow or guarantee identical results across platforms.
 
 ### cross
 
@@ -523,8 +530,8 @@ remains under discussion.
 - Precision is limited by double representation.
 - Mathematical results may be subject to rounding.
 - Overflow and underflow are not completely eliminated.
-- Numerical equivalence across platforms is still
-  being validated.
+- Numerically identical results across platforms
+  and compilers are not guaranteed.
 - Integration with the Hurtip runtime is not yet
   available.
 

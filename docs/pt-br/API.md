@@ -16,6 +16,8 @@ computacional.
 #include "vector/vector.hpp"
 ```
 
+Os exemplos de utilização pressupõem a inclusão do cabeçalho `vector/vector.hpp` e o uso do namespace `hurtip::vector`.
+
 Todas as operações estão disponíveis no namespace:
 
 ```cpp
@@ -210,8 +212,13 @@ a acumulação convencional.
 A compensação não elimina erros de arredondamento dos
 produtos individuais, overflow ou underflow.
 
-O comportamento de overflow intermediário entre diferentes
-compiladores e plataformas permanece em investigação.
+A contração automática de operações em ponto flutuante
+é desativada na compilação da biblioteca com GCC, Clang
+e Apple Clang para preservar operações intermediárias
+separadas e favorecer a consistência numérica.
+
+Essa configuração não elimina overflow intermediário
+nem garante resultados idênticos entre plataformas.
 
 ### cross
 
@@ -522,8 +529,8 @@ permanece em discussão.
 - A precisão está limitada à representação do tipo double.
 - Resultados matemáticos podem sofrer arredondamento.
 - Overflow e underflow não são completamente eliminados.
-- A equivalência numérica entre plataformas ainda está
-  sendo validada.
+- Resultados numericamente idênticos entre plataformas
+  e compiladores não são garantidos.
 - A integração com o runtime da Hurtip ainda não está
   disponível.
 
