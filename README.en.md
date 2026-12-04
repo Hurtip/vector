@@ -118,6 +118,50 @@ Output:
 32
 ```
 
+## Practical examples
+
+The `examples/` directory contains three standalone
+programs demonstrating how to use the library:
+
+| Example | Description |
+| --- | --- |
+| `basic.cpp` | Basic vector operations |
+| `geometry.cpp` | Geometric operations |
+| `numerical.cpp` | Numerical stability and behavior |
+
+### Building the examples
+
+```bash
+cmake -S . -B build-examples -DBUILD_EXAMPLES=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build-examples --config Release
+```
+
+### Running on Linux and macOS
+
+With a single-configuration generator:
+
+```bash
+./build-examples/examples/vector_basic_example
+./build-examples/examples/vector_geometry_example
+./build-examples/examples/vector_numerical_example
+```
+
+### Running on Windows
+
+With the Visual Studio generator, using PowerShell:
+
+```powershell
+.\build-examples\examples\Release\vector_basic_example.exe
+.\build-examples\examples\Release\vector_geometry_example.exe
+.\build-examples\examples\Release\vector_numerical_example.exe
+```
+
+Building the examples is optional and disabled
+by default (`BUILD_EXAMPLES=OFF`).
+
+All three examples were built and executed locally
+on Linux in Release mode with GCC 14.2.0.
+
 ## CMake integration
 
 Vector can be incorporated into other C++ projects

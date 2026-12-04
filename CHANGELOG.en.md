@@ -50,6 +50,15 @@ the Keep a Changelog format as a reference.
 - Numerical strategies focused on reducing
   overflow and underflow risks.
 
+### Examples
+
+- Basic vector operations example.
+- Geometric operations example.
+- Numerical stability and behavior example.
+- Optional building through `BUILD_EXAMPLES`.
+- All three examples successfully built and executed
+  on Linux in Release mode with GCC 14.2.0.
+
 ### Fixed
 
 - Numerical discrepancy in the intermediate

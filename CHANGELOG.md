@@ -50,6 +50,15 @@ o formato Keep a Changelog como referência.
 - Estratégias numéricas voltadas à redução de riscos
   de overflow e underflow.
 
+### Exemplos
+
+- Exemplo de operações básicas com vetores.
+- Exemplo de operações geométricas.
+- Exemplo de estabilidade e comportamento numérico.
+- Compilação opcional através de `BUILD_EXAMPLES`.
+- Três exemplos compilados e executados com sucesso
+  no Linux, em Release, com GCC 14.2.0.
+
 ### Corrigido
 
 - Divergência numérica no teste de overflow
